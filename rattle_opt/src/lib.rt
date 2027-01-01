@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+#![total]
+
+#[unsafe(no_mangle)]
+pub extern "C" fn snorm_base_lane(b: u8) -> i32
+    ensures { result ≡ cond (ltb b 128) (pos b) (pos b -ℤ pos 256) }
+{
+    snorm_base::widen(b)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn snorm_opt_lane(b: u8) -> i32
+    ensures { result ≡ cond (ltb b 128) (pos b) (pos b -ℤ pos 256) }
+{
+    snorm_opt::widen(b)
+}

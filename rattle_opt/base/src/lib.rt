@@ -1,0 +1,19 @@
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn widen(b: u8) -> i32
+    ensures { result ≡ cond (ltb b 128) (pos b) (pos b -ℤ pos 256) }
+{
+    // All-ones upper bytes mean b - 256. The stock sign-bit correction
+    // adds 256 precisely when the byte's top bit is zero.
+    let padded = (b as i32) - 256;
+    padded + if b < 128 { 256 } else { 0 }
+}
+
+#[test]
+fn signed_edges() {
+    assert_eq!(widen(0), 0);
+    assert_eq!(widen(127), 127);
+    assert_eq!(widen(128), -128);
+    assert_eq!(widen(255), -1);
+}
