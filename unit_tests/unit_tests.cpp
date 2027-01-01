@@ -725,6 +725,13 @@ void RunUnitTests()
 
 	RunUnitTestsVectorInt();
 
+	BeginTest("Unpack signed RGBA8");
+	{
+		hlslpp_check(eq(unpack_rgba8_snorm_float4(0x7f81817fu), 1.0f, -1.0f, -1.0f, 1.0f));
+		hlslpp_check(eq(unpack_rgba8_snorm_float4(0xff0000ffu), -1.0f / 127.0f, 0.0f, 0.0f, -1.0f / 127.0f));
+	}
+	EndTest();
+
 	//n128 a = _hlslpp_set_ps(1, 2, 3, 4);
 	//n128 b = _hlslpp_set_ps(5, 6, 7, 8);
 	//n128 c = _hlslpp_set_ps(9, 10, 11, 12);
